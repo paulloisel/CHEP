@@ -1,0 +1,119 @@
+CHEP English website | Migration and validation
+Content review date: 7 December 2026
+
+Open index.html or home.html. The files are directly editable and work from disk.
+All pages, styles, scripts, covers and available portraits are local. Organisers,
+partner projects, publishers, the mailing list and grant portal use their official sites.
+
+Transfer plan and implementation
+--------------------------------
+1. Keep the homepage as a short route to CHEP's remit, the next advertised seminar,
+   the doctoral call, selected books and event notices. Retain the original campus
+   photography. Use index.html as the canonical homepage and keep home.html usable.
+2. About receives the introduction from the brief, the 2019/2022 chronology,
+   organisation, the Contact section and the ten original announcements. “New
+   Archives” in the architecture was interpreted as “News archive” because its
+   source is announcements_archive.html. Keep the original notices as historical
+   records and place qualifications alongside them.
+3. People combines organisation, committee, associates, fellows, research students,
+   visitors and their archived cohorts. Match identical people across roles and give
+   each a static profile with a portrait, role, sources and biography. Search matches
+   names and displayed research interests. The role filter includes secondary roles.
+   The 49 people represent the CHEP lists, not the combined Cambridge–Harvard network.
+4. Events brings the upcoming and past entries together above the four seminar
+   series. Keep the source's Centre / Centre-supported distinction for meetings and
+   workshops, with all 18 Centre entries and four supported entries in a year-grouped
+   archive. Preserve links to programmes and descriptions. Separate Sciences Po
+   seminars from the two conference listings, both empty at review. Keep an
+   undated reading group outside the dated sequence. The December 2026–June 2027
+   calendar links to the organisers. The next-session panel uses Paris calendar dates.
+5. Research collects Publications, Seminar series, Archives Notariales and the joint
+   Economic History, Climate, and the Environment programme. Keep the four home
+   covers and all 18 featured editions, with authors/editors, book type, edition year,
+   publisher links and available companion sites. French and English editions keep
+   distinct records. The projects are described according to CHEP's actual role.
+6. Grants starts with the postdoctoral enquiry contact specified in the brief, then
+   the 2027 doctoral call. Preserve eligibility, the research-expense ceiling, expense
+   examples, materials, languages, both deadlines, referee process and official portal.
+   The blue example eligibility, duration, start date and materials are dummy
+   postdoctoral terms. Replace or remove the example before institutional publication.
+
+Audit findings and dispositions
+-------------------------------
+• The legacy fixed-width banner, columns and tables overflowed a 390px viewport to
+  1,402px. The new templates use a fluid container, responsive images, wrapping
+  navigation and single-column layouts on small screens.
+• The old homepage started at H4 and four covers lacked alt attributes. Every page
+  has one H1, ordered headings, a main landmark and a skip link. Covers and directory
+  thumbnails have empty alternatives where adjacent text names the item. Standalone
+  portraits and the campus photograph have text alternatives.
+• Navigation and discovery were fragmented. Direct section links, native links,
+  labelled submenu buttons, Escape, visible focus, role filters, year headings and
+  checked empty states support the audit's six visitor tasks. Static navigation
+  and all biographies also work without JavaScript.
+• The English Contact source concatenated two Bluesky URLs and included an empty
+  anchor at Cambridge map coordinates. Inspection confirmed the latter contained no
+  content. The new page uses the single profile URL and a labelled Paris office map.
+  The mailing list, institutional enquiries, event access and funding have distinct
+  routes. Actual registration, applications and subscriptions remain on official sites.
+• CHEP's introduction distinguishes the collaboration beginning in 2019 from
+  establishment in 2022. The coordinator and committee president are named separately.
+  The live English fellows page now includes both Balguy and Chaker. The historical
+  Le Bras notice and dated past roster differ about his fellowship. News preserves
+  the notice with its source and the discrepancy.
+• The Paris “Belonging” workshop is filed under 18–19 September 2024. The IHMC
+  organiser's dated programme confirms the year and CHEP's workshop programme
+  agrees on the weekdays. The original CHEP archive displays 2023.
+• The brief points to the English site. French links lead to the relevant live French
+  section or source roster. Contact has a specific French contact link. A redesigned
+  French edition, corrections to the live French logo/contact encoding, the Sciences Po
+  language switch and host chronology require work on those editions or host sites.
+• Existing public URLs still serve their source pages. If the redesign replaces them,
+  map people categories to people.html, news and contact to news.html / about.html#contact,
+  event branches to events.html / event-archive.html, projects to research.html and
+  research_grants.html to grants.html#doctoral. Server redirects depend on the actual
+  publishing path. No final deployment origin was assumed.
+• Abel Solans’s listed portrait returns 404 and his source biography page is empty.
+  A blue “Portrait unavailable” placeholder is shown. His real 2023 cohort and
+  conference credit are retained. The official portrait and a longer biography can
+  be supplied independently. No fictitious biography is attributed to a real person.
+
+Source material
+---------------
+Requested architecture and audit: ../new_website.md and ../report.md
+Original page inventory and issues: ../page_inventory.csv and ../audit_backlog.csv
+Supplementary role and topic checks: ../../P01_organisation/people.csv
+Edition metadata: ../../P02_publications/research/featured.json
+Current English sections, portraits and covers: https://histecon.fr/en/
+Upcoming seminar and registration: https://www.sciencespo.fr/histoire/fr/evenements/experiencing-capitalism-aesthetics-and-the-senses-of-economic-life/
+Paris workshop date: https://ihmc.ens.psl.eu/belonging-membership-and-affiliation.html
+Fellowship chronology requiring confirmation: https://histecon.fr/en/research_fellows_past.html
+Each profile lists its sources. Each seminar series, archived notice, project and
+book retains a route to the relevant official source. Source forms were not submitted.
+
+Validation results | 7 December 2026
+------------------------------------
+• Verified 59 static HTML pages, including 49 individual profiles. All 1,954 local
+  link, fragment and asset references resolved. Every page has one H1, ordered
+  headings, a language declaration, viewport metadata and labelled navigation.
+  Every image has an alt attribute. No duplicate IDs or missing control targets.
+• Reconciled 49 directory records, 18 publication entries, ten news notices,
+  18 Centre archive entries, four supported archive entries and four seminar series.
+• Opened every page directly from disk in Chrome at 320, 390, 768 and 1280 CSS
+  pixels (236 page-width combinations). No document overflow at those widths.
+  Visually inspected the homepage at desktop and mobile widths.
+• Tested keyboard skip navigation, submenu activation and Escape focus return,
+  the mobile menu and its Research-to-Seminar-series link. Tested role and topic
+  filtering together, accent-insensitive search, no results and immediate reset.
+  All five section routes and all 49 profiles remain accessible with JavaScript off.
+• Exercised the six audit journeys: researcher by topic, doctoral eligibility and
+  both deadlines, next seminar with attendance information, book with publisher and
+  edition year, mailing-list versus event participation, and centre remit/contact.
+• Checked the schedule rollover at Paris midnight and after the last scheduled
+  session. The next-session panel then shows a dated seminar or points to the series,
+  and past programme dates become available in the event archive.
+• Read-only requests returned HTTP 200 for the official grant portal, grant terms,
+  mailing-list page, contact page, French People and Events indexes, Harvard seminar
+  programme, Archives Notariales and the climate programme.
+• Browser checks used desktop Chrome at emulated viewport sizes. Physical phones,
+  screen-reader use, form delivery and moderator approval were outside these checks.
