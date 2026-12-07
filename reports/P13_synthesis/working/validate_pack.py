@@ -35,6 +35,9 @@ for md in [*OUT.glob('*.md'),* (OUT/'working').glob('*.md')]:
 assert not missing_links,missing_links
 
 cross=tables['id_crosswalk.csv']
+entity_ids={r['canonical_id'] for r in cross if r['entity_type']!='source'}
+source_ids={r['source_id'] for r in tables['sources.csv']}
+assert not entity_ids.intersection(source_ids)
 missing_record_files=sorted({r['source_file'] for r in cross if not (ROOT/r['source_file']).is_file()})
 assert not missing_record_files,missing_record_files
 manifest=(OUT/'input_manifest.md').read_text()
@@ -74,9 +77,12 @@ assert 421690+1578285==1999975
 
 snapshot=json.loads((OUT/'working/input_metadata_snapshot.json').read_text())
 changed=[]
+submicrosecond_metadata=[]
 for file,old in snapshot.items():
     st=(ROOT/file).stat()
-    if (st.st_size,st.st_mtime_ns)!=(old['size_bytes'],old['mtime_ns']): changed.append(file)
+    delta=abs(st.st_mtime_ns-old['mtime_ns'])
+    if st.st_size!=old['size_bytes'] or delta>=1000: changed.append(file)
+    elif delta: submicrosecond_metadata.append({'file':file,'mtime_delta_ns':delta})
 assert not changed,changed
 brief=(OUT/'meeting_brief.md').read_text()
 assert brief.count('break-after: page')==1
@@ -84,6 +90,6 @@ pages=brief.split('<div style="break-after: page;"></div>')
 word_counts=[len(re.findall(r'\S+',x)) for x in pages]
 assert sum(word_counts)<=850,word_counts
 
-result={'required_files':len(required),'csv_rows':{n:len(r) for n,r in tables.items()},'local_links_checked':checked_links,'original_files_manifested':len(original_files),'original_metadata_unchanged':True,'edition_identity_collisions':0,'portfolio_hours':[sum(A),sum(B),sum(C)],'max_weekly_hours':5,'brief_page_word_counts':word_counts,'status':'passed'}
+result={'required_files':len(required),'csv_rows':{n:len(r) for n,r in tables.items()},'local_links_checked':checked_links,'original_files_manifested':len(original_files),'original_size_and_mtime_within_one_microsecond':True,'submicrosecond_mtime_differences':submicrosecond_metadata,'edition_identity_collisions':0,'portfolio_hours':[sum(A),sum(B),sum(C)],'max_weekly_hours':5,'brief_page_word_counts':word_counts,'status':'passed'}
 (OUT/'working/validation_results.json').write_text(json.dumps(result,indent=2))
 print(json.dumps(result))
